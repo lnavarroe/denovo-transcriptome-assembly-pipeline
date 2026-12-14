@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this pipeline, please cite it as below."
 type: software
 title: "DTAP - De novo Transcriptome Assembly Pipeline: fastp, Trinity + rnaSPAdes, EvidentialGene, BUSCO"
-version: 1.1.0
+version: 1.1.1
 date-released: 2026-12-14
 license: MIT                      # the license you chose for the repository
 repository-code: "https://github.com/lnavarroe/denovo-transcriptome-pipeline"
