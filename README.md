@@ -1,4 +1,4 @@
-# De novo transcriptome assembly pipeline
+# DTAP - De novo Transcriptome Assembly Pipeline
 
 A Bash pipeline that builds a non-redundant de novo transcriptome from Illumina
 paired-end RNA-seq: one to six libraries (replicates, tissues, stages or
