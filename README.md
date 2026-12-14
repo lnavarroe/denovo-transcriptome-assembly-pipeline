@@ -55,7 +55,7 @@ exonerate, seqkit and BUSCO.
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/denovo-transcriptome-pipeline.git
+git clone https://github.com/lnavarroe/denovo-transcriptome-pipeline.git
 cd denovo-transcriptome-pipeline
 bash setup_environment.sh
 mamba activate transcriptome_assembly
