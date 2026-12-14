@@ -1,0 +1,51 @@
+name: transcriptome_assembly
+channels:
+  # Order matters: conda-forge must come first (Bioconda's own requirement).
+  # With bioconda listed first the environment does not solve.
+  # "nodefaults" keeps Anaconda's "defaults" channel out even if it is set in
+  # your ~/.condarc: mixing it with conda-forge causes conflicts, and
+  # Anaconda's terms of service may apply to it.
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # ── Core assemblers ────────────────────────────────────────────────────────
+  - trinity>=2.15.1           # De novo assembler (includes its own normalization)
+  - spades>=3.15.5            # rnaSPAdes is bundled inside SPAdes
+  - salmon>=1.10,<2           # Used by Trinity 2.15 for its final filtering step.
+                              # Salmon 2.x rejects an option Trinity 2.15 passes
+                              # (--minAssignedFrags), so Trinity would crash at the
+                              # very end. Trinity 2.16 supports salmon 2.x but
+                              # cannot be installed together with BUSCO.
+
+  # ── Quality trimming ───────────────────────────────────────────────────────
+  - fastp>=0.23.4
+
+  # ── Quality assessment ─────────────────────────────────────────────────────
+  - busco>=5.7.1              # Completeness via conserved orthologs
+  - seqkit>=2.8.0             # Assembly stats (N50, length distribution, etc.)
+
+  # ── EvidentialGene (tr2aacds) and its runtime dependencies ─────────────────
+  # EvidentialGene IS on Bioconda ("evigene"). Its Perl scripts are nested in
+  # <env>/opt/evigene-*/scripts/prot/, so setup_environment.sh adds a
+  # tr2aacds.pl wrapper to the environment's bin/.
+  - evigene
+  - perl>=5.32                # Perl runtime for EvidentialGene scripts
+  - perl-bioperl>=1.7.8       # BioPerl
+  - blast>=2.14.0             # NCBI BLAST+
+  - cd-hit>=4.8.1             # Clustering used internally by EvidentialGene
+  - exonerate>=2.4.0          # Alignment tool used by EvidentialGene
+
+  # ── General utilities ──────────────────────────────────────────────────────
+  - pigz>=2.8                 # Parallel gzip (faster compression/decompression)
+  - parallel>=20230722        # GNU parallel (useful for multi-sample runs)
+  - wget                      # Downloading BUSCO lineage datasets
+  - curl
+
+  # ── Python runtime (required by SPAdes and BUSCO) ─────────────────────────
+  - python>=3.10
+  - pip                       # mamba installs it with Python anyway; listing it
+                              # keeps "env update --prune" from trying to remove it
+
+  # rnaQUAST and QUAST were removed: the pipeline never ran them (rnaQUAST
+  # needs a reference transcriptome). Add them back here if you get one.
