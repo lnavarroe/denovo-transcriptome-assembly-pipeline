@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.1
+- Citation metadata; archived on Zenodo
+  
 ## 1.1.0
 - Accepts 1 to 6 paired-end libraries (`--r1-rep1`/`--r2-rep1` up to
   `--r1-rep6`/`--r2-rep6`) instead of exactly 3. Commands written for 1.0.0
